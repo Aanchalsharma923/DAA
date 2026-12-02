@@ -55,15 +55,8 @@ public class SudokuSolver {
     // Constant for standard Sudoku grid size (9x9).
     static final int SIZE = 9;
 
-    /**
-     * Checks whether placing `num` at `board[row][col]` obeys all Sudoku rules.
-     *
-     * @param board The 9x9 Sudoku grid
-     * @param row   Row index (0 to 8)
-     * @param col   Column index (0 to 8)
-     * @param num   Candidate digit (1 to 9)
-     * @return true if safe to place, false otherwise
-     */
+    // Checks whether placing `num` at `board[row][col]` obeys all Sudoku rules.
+    // Returns true if safe to place, false otherwise.
     public static boolean isSafe(int[][] board, int row, int col, int num) {
         // 1. Check the entire row: if `num` already appears, placement is invalid.
         for (int c = 0; c < SIZE; c++) {
@@ -97,12 +90,8 @@ public class SudokuSolver {
         return true;
     }
 
-    /**
-     * Solves the Sudoku board in-place using recursive Backtracking.
-     *
-     * @param board The 9x9 Sudoku grid
-     * @return true if a valid solution is found, false otherwise
-     */
+    // Solves the Sudoku board in-place using recursive Backtracking.
+    // Returns true if a valid solution is found, false otherwise.
     public static boolean solveSudoku(int[][] board) {
         // Scan all cells to find the first empty cell (represented by 0).
         for (int row = 0; row < SIZE; row++) {
@@ -142,11 +131,7 @@ public class SudokuSolver {
         return true;
     }
 
-    /**
-     * Prints the 9x9 Sudoku grid in a clean row-by-row format.
-     *
-     * @param board The 9x9 Sudoku grid
-     */
+    // Prints the 9x9 Sudoku grid in a clean row-by-row format.
     public static void printBoard(int[][] board) {
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
